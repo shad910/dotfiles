@@ -1,0 +1,170 @@
+// Niri profile converted from shad910's Hyprland Lua setup.
+// No changes are made to the existing Hyprland, GNOME, or shared Noctalia configs.
+
+input {
+    keyboard {
+        xkb {
+            layout "us"
+        }
+    }
+    touchpad {
+        natural-scroll
+        tap
+        dwt
+    }
+    focus-follows-mouse max-scroll-amount="0%"
+}
+
+output "eDP-1" {
+    mode "1920x1080@60"
+    scale 1.25
+    position x=0 y=0
+}
+
+// Uncomment and adjust after checking: niri msg outputs
+// output "HDMI-A-1" {
+//     mode "1920x1080@60"
+//     scale 1.25
+//     position x=1536 y=0
+// }
+
+include "noctalia.kdl"
+
+layout {
+    gaps 4
+    center-focused-column "never"
+    default-column-width { proportion 0.5; }
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+    focus-ring {
+        width 1
+        active-color "#33ccffee"
+        inactive-color "#595959aa"
+    }
+    border {
+        off
+    }
+}
+
+prefer-no-csd
+
+debug {
+    honor-xdg-activation-with-invalid-serial
+}
+
+window-rule {
+    match app-id="dev.noctalia.Noctalia"
+    open-floating true
+    default-column-width { fixed 1080; }
+    default-window-height { fixed 920; }
+}
+
+// Keep animations subtle and short, matching the original battery-conscious setup.
+animations {
+    slowdown 1.0
+}
+
+spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP" "GTK_IM_MODULE" "QT_IM_MODULE" "XMODIFIERS" "GLFW_IM_MODULE"
+spawn-at-startup "systemctl" "--user" "--no-block" "start" "graphical-session.target"
+spawn-at-startup "ibus-daemon" "-drx"
+spawn-at-startup "noctalia"
+spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "color-scheme" "prefer-dark"
+spawn-at-startup "gsettings" "set" "org.gnome.desktop.interface" "gtk-theme" "adw-gtk3-dark"
+
+environment {
+    GTK_IM_MODULE "ibus"
+    QT_IM_MODULE "ibus"
+    XMODIFIERS "@im=ibus"
+    GLFW_IM_MODULE "ibus"
+    GTK_THEME "Adwaita:dark"
+    XCURSOR_SIZE "24"
+}
+
+window-rule {
+    match app-id=r#"^(org.pulseaudio.pavucontrol|pavucontrol|nm-connection-editor|blueman-manager|org.gnome.Calculator)$"#
+    open-floating true
+}
+
+binds {
+    // Applications
+    Mod+B { spawn "brave-origin" "--password-store=gnome-libsecret"; }
+    Mod+H { spawn "helium" "--password-store=gnome-libsecret"; }
+    Mod+C { spawn "code"; }
+    Mod+T { spawn "kitty"; }
+    Mod+Alt+T { spawn "gnome-text-editor"; }
+    Mod+E { spawn "nautilus"; }
+    Mod+R { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Mod+Shift+R { spawn "systemctl" "reboot"; }
+    Mod+Shift+L { spawn "loginctl" "lock-session"; }
+    Mod+Shift+S { spawn "systemctl" "poweroff"; }
+
+    // Window management
+    Mod+W { close-window; }
+    Mod+V { toggle-window-floating; }
+    Mod+Shift+F { toggle-window-floating; }
+    Mod+F { fullscreen-window; }
+    Mod+Ctrl+Shift+F { maximize-column; }
+
+    // Focus
+    Mod+Left { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+Up { focus-window-up; }
+    Mod+Down { focus-window-down; }
+
+    // Move windows
+    Mod+Shift+Left { move-column-left; }
+    Mod+Shift+Right { move-column-right; }
+    Mod+Shift+Up { move-window-up; }
+    Mod+Shift+Down { move-window-down; }
+
+    // Resize columns
+    Mod+Ctrl+Left { set-column-width "-5%"; }
+    Mod+Ctrl+Right { set-column-width "+5%"; }
+    Mod+Ctrl+Up { set-window-height "-5%"; }
+    Mod+Ctrl+Down { set-window-height "+5%"; }
+
+    // Niri workspaces 1-10
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+    Mod+0 { focus-workspace 10; }
+    Mod+Shift+1 { move-window-to-workspace 1; }
+    Mod+Shift+2 { move-window-to-workspace 2; }
+    Mod+Shift+3 { move-window-to-workspace 3; }
+    Mod+Shift+4 { move-window-to-workspace 4; }
+    Mod+Shift+5 { move-window-to-workspace 5; }
+    Mod+Shift+6 { move-window-to-workspace 6; }
+    Mod+Shift+7 { move-window-to-workspace 7; }
+    Mod+Shift+8 { move-window-to-workspace 8; }
+    Mod+Shift+9 { move-window-to-workspace 9; }
+    Mod+Shift+0 { move-window-to-workspace 10; }
+
+    // Noctalia shell IPC
+    Mod+Space { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Mod+R { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Mod+Shift+N { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
+
+    // Multimedia and brightness
+    XF86AudioRaiseVolume { spawn "wpctl" "set-volume" "-l" "1" "@DEFAULT_AUDIO_SINK@" "5%+"; }
+    XF86AudioLowerVolume { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-"; }
+    XF86AudioMute { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+    XF86AudioMicMute { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+    XF86MonBrightnessUp { spawn "brightnessctl" "-e4" "-n2" "set" "5%+"; }
+    XF86MonBrightnessDown { spawn "brightnessctl" "-e4" "-n2" "set" "5%-"; }
+
+    // OpenBangla / IBus language toggle
+    Mod+grave { spawn-sh "if [ \"$(ibus engine)\" = \"OpenBangla\" ]; then ibus engine xkb:us::eng; else ibus engine OpenBangla; fi"; }
+
+    // Screenshots and session
+    Print { screenshot; }
+    Mod+Shift+E { quit; }
+}
