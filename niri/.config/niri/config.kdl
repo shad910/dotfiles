@@ -28,6 +28,8 @@ output "eDP-1" {
 //     position x=1536 y=0
 // }
 
+include "~/.config/niri/noctalia.kdl"
+
 layout {
     gaps 4
     center-focused-column "never"
@@ -44,13 +46,6 @@ layout {
     }
     border {
         off
-    }
-    shadow {
-        on
-        softness 10
-        spread 2
-        offset x=0 y=2
-        color "#00000055"
     }
 }
 
@@ -144,6 +139,7 @@ binds {
 
     // Noctalia shell IPC
     Mod+Space { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Mod+R { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
     Mod+Shift+N { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
 
     // Multimedia and brightness
