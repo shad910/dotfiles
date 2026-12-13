@@ -1,0 +1,24 @@
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+*~
+
+# Cache
+.cache/
+__pycache__/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
