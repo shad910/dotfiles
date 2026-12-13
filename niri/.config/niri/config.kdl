@@ -28,7 +28,7 @@ output "eDP-1" {
 //     position x=1536 y=0
 // }
 
-include "~/.config/niri/noctalia.kdl"
+include "noctalia.kdl"
 
 layout {
     gaps 4
@@ -50,6 +50,17 @@ layout {
 }
 
 prefer-no-csd
+
+debug {
+    honor-xdg-activation-with-invalid-serial
+}
+
+window-rule {
+    match app-id="dev.noctalia.Noctalia"
+    open-floating true
+    default-column-width { fixed 1080; }
+    default-window-height { fixed 920; }
+}
 
 // Keep animations subtle and short, matching the original battery-conscious setup.
 animations {
