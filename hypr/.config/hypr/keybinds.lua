@@ -81,9 +81,14 @@ hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURC
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
 
--- Super+Space: real toggle between OpenBangla and English.
--- Check the engine name with:  ibus list-engine | grep -i bangla   (edit BANGLA below if it differs)
-local BANGLA = "OpenBangla"
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(
-    "if [ \"$(ibus engine)\" = \"" .. BANGLA .. "\" ]; then ibus engine xkb:us::eng; else ibus engine " .. BANGLA .. "; fi"
-))
+-- Super+Space: toggle between OpenBangla and English
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd([[
+bn=$(ibus list-engine --name-only | grep -im1 openbangla)
+if [ -z "$bn" ]; then
+    notify-send 'Keyboard' 'OpenBangla not found. Is ibus-daemon running?'
+elif [ "$(ibus engine)" = "$bn" ]; then
+    ibus engine xkb:us::eng && notify-send -t 1000 'Keyboard' 'English'
+else
+    ibus engine "$bn" && notify-send -t 1000 'Keyboard' 'Bangla'
+fi
+]]))

@@ -9,3 +9,4 @@ require("look_and_feel")
 require("animation")
 require("window_rule")
 require("keybinds")
+

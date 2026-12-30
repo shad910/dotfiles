@@ -6,7 +6,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user --no-block start graphical-session.target")
 
     -- 2) Input method daemon (OpenBangla) BEFORE the shell/apps
-    hl.exec_cmd("ibus-daemon -drx")
+    hl.exec_cmd([[/usr/libexec/ibus-ui-gtk3 --enable-wayland-im --exec-daemon --daemon-args "--xim --panel disable"]])
 
     -- 3) Shell
     hl.exec_cmd("noctalia")
